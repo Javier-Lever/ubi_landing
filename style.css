@@ -1,0 +1,535 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES Y RESET (MOBILE-FIRST)
+   ========================================================================== */
+:root {
+  --primary: #00a1fd;
+  --primary-dark: #0082cf;
+  --primary-light: #e6f5ff;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #1da851;
+  --dark: #0f172a;
+  --text: #334155;
+  --text-muted: #64748b;
+  --bg-light: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 25px rgba(0,161,253,0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background-color: var(--white);
+  line-height: 1.5;
+}
+
+body {
+  padding-bottom: 70px; /* Margen para el botón flotante en móviles */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   2. COMPONENTES REUTILIZABLES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+
+.btn-whatsapp {
+  background-color: var(--whatsapp);
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--whatsapp-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.section-padding {
+  padding: 50px 0;
+}
+
+/* ==========================================================================
+   3. HEADER & LOGO
+   ========================================================================== */
+header {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-icon {
+  color: var(--primary);
+}
+
+.logo-text span {
+  color: var(--primary);
+}
+
+.btn-header {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   4. HERO SECTION
+   ========================================================================== */
+.hero {
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  padding: 40px 0 50px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-text h1 .highlight {
+  color: var(--primary);
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.hero-bullets {
+  list-style: none;
+  margin-bottom: 28px;
+}
+
+.hero-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.hero-bullets svg {
+  flex-shrink: 0;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.btn-hero {
+  width: 100%;
+  max-width: 320px;
+}
+
+.hero-image-container {
+  position: relative;
+  text-align: center;
+}
+
+.hero-img-placeholder {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  border-radius: var(--radius-lg);
+  margin: 0 auto;
+  box-shadow: var(--shadow-lg);
+  background-color: var(--white);
+  border: 4px solid var(--white);
+}
+
+/* ==========================================================================
+   5. BANNER LÍNEA DE CRÉDITO
+   ========================================================================== */
+.credit-container {
+  margin-top: -20px;
+}
+
+.credit-section {
+  background-color: var(--dark);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.credit-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(0,161,253,0.3) 0%, rgba(0,0,0,0) 70%);
+  border-radius: 50%;
+}
+
+.credit-badge {
+  background-color: rgba(0, 161, 253, 0.2);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.credit-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.credit-desc {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   6. CARACTERÍSTICAS TÉCNICAS
+   ========================================================================== */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.feature-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.feature-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.feature-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. TABLA DE TASAS Y TARIFAS
+   ========================================================================== */
+.rates-section {
+  background-color: var(--bg-light);
+}
+
+.rates-card {
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.rates-table th, .rates-table td {
+  padding: 14px 12px;
+  text-align: left;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.rates-table th {
+  background-color: #f1f5f9;
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.rates-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rate-value {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.notice-box {
+  background-color: #fffbe6;
+  border-left: 4px solid #f59e0b;
+  padding: 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.85rem;
+  color: #78350f;
+}
+
+/* ==========================================================================
+   8. GARANTÍA Y SOPORTE
+   ========================================================================== */
+.support-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.support-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.support-list {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.support-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   9. GALERÍA DE FOTOS
+   ========================================================================== */
+.gallery-section {
+  background-color: var(--bg-light);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gallery-item {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: #e2e8f0;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   10. CTA FINAL Y FOOTER
+   ========================================================================== */
+.cta-final {
+  background-color: var(--dark);
+  color: var(--white);
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.cta-final h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.cta-final p {
+  color: #94a3b8;
+  margin-bottom: 28px;
+}
+
+.btn-cta-final {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+}
+
+footer {
+  background-color: #020617;
+  color: #64748b;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* BOTÓN FLOTANTE WHATSAPP (MÓVIL) */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 999;
+}
+
+.btn-floating {
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.5);
+}
+
+/* ==========================================================================
+   11. MEDIA QUERIES (DESKTOP - DESDE 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .floating-whatsapp {
+    display: none; /* Ocultar barra flotante en pantallas grandes */
+  }
+
+  .hero {
+    padding: 60px 0 80px 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2.8rem;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .support-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
